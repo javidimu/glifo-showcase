@@ -8,6 +8,10 @@ Herramienta de consola que convierte una fotografía, un GIF o un vídeo corto e
 
 <sub>GIF real generado por glifo con la animación «reflejo»: una franja de luz recorre la carrocería en bucle continuo. 400 × 119 caracteres del juego de 70 niveles, 75 fotogramas a 15 fps.</sub>
 
+![Imagen original y conversión ASCII](assets/antes_despues.jpg)
+
+<sub>A la izquierda, la imagen de entrada; a la derecha, un fotograma del GIF generado a partir de ella.</sub>
+
 ## Problema
 
 Los conversores de imagen a ASCII suelen producir una imagen estática o aplicar animaciones genéricas (ondas, parpadeos, ruido) sobre toda la imagen. El resultado se percibe artificial: el movimiento no guarda relación con el contenido de la fotografía y enturbia la imagen completa.
