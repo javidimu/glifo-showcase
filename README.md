@@ -4,9 +4,9 @@
 
 Herramienta de consola que convierte una fotografía, un GIF o un vídeo corto en una **animación hecha de caracteres**. Basta con dejar el archivo en una carpeta vigilada y el programa genera el resultado en los formatos elegidos: **GIF, HTML interactivo, MP4, PNG o TXT**.
 
-![Animación generada por glifo](assets/glifo_luces.gif)
+![Animación generada por glifo](assets/glifo_reflejo.gif)
 
-<sub>GIF real generado por glifo a partir de una fotografía de un coche en un salón de exposición: 130 columnas, fondo claro, animación «luces vivas». Solo se mueven las fuentes de luz detectadas en la imagen.</sub>
+<sub>GIF real generado por glifo con la animación «reflejo»: una franja de luz recorre la carrocería en bucle continuo. 400 × 119 caracteres del juego de 70 niveles, 75 fotogramas a 15 fps.</sub>
 
 ## Problema
 
@@ -22,7 +22,9 @@ El objetivo era que el movimiento **surgiera de la propia imagen**: que las luce
 4. **Latido propio.** Cada luz oscila con una suma de armónicos enteros con fases aleatorias. Así el bucle cierra sin salto y las luces no laten al unísono. El brillo acompaña al tamaño.
 5. **Límites.** Las luces grandes reciben una amplitud menor y nunca se mueve más del 30 % de la imagen. Las celdas fuera de las zonas de luz quedan idénticas, bit a bit, en todos los fotogramas.
 
-![Fotografía original y conversión ASCII](assets/comparativa.png)
+![Cuatro animaciones sobre la misma imagen](assets/animaciones.png)
+
+<sub>La misma imagen con cuatro animaciones: reflejo, destellos, foco y pulso.</sub>
 
 ## Funcionalidades
 
@@ -30,7 +32,7 @@ El objetivo era que el movimiento **surgiera de la propia imagen**: que las luce
   - Basadas en las luces detectadas: luces vivas, velas, destello anamórfico, zoom hacia la luz principal y calima.
   - Ambientales: lluvia, nieve, cielo estrellado y luciérnagas.
   - Gráficas: reflejo, neón, foco, arcoíris, código, glitch, onda, escáner y pulso.
-- **Mezcla de hasta 4 animaciones** en una misma salida (por ejemplo, `luces+nieve`).
+- **Mezcla de hasta 4 animaciones** en una misma salida (por ejemplo, `luces+nieve`), o **varias por separado** en una sola conversión: un archivo por animación.
 - **6 apariciones opcionales** antes del bucle, que empalman con su primer fotograma sin salto.
 - **Carpeta vigilada**: cada archivo nuevo de `entrada\` se convierte automáticamente.
 - **Etiquetas en el nombre del archivo** para cambiar los ajustes de un archivo concreto. Por ejemplo, `foto@velas@nieve@160c@mp4.jpg`.
@@ -75,21 +77,22 @@ Python, NumPy, Pillow y ffmpeg. HTML y JavaScript sin dependencias para el visor
 
 ## Resultados
 
-Medidos sobre la fotografía del ejemplo (130 × 83 caracteres, 60 fotogramas a 15 fps):
+Medidos con la imagen de la demostración (400 × 119 caracteres, 75 fotogramas a 15 fps, salida de 1616 × 1089 píxeles):
 
 | Medida | Valor |
 |---|---|
-| Conversión completa a GIF + HTML + PNG | **1,4 s** |
-| Cálculo de la animación «luces vivas» | **2,3 ms** por fotograma |
-| Dibujo de los caracteres | **7,8 ms** por fotograma |
-| Celdas que cambian de carácter por fotograma | **4,5 %** de media |
-| Tamaño del GIF | **0,5 MB** |
+| Conversión completa a GIF + HTML | **9,1 s** |
+| Cálculo de la animación «reflejo» | **6,5 ms** por fotograma |
+| Dibujo de los caracteres | **20,4 ms** por fotograma |
+| Tamaño del GIF | **5,7 MB** |
 
-- Unas **3.100 líneas** de Python en 13 módulos y **64 pruebas automáticas** superadas.
-- Una versión anterior aplicaba un resplandor a toda la imagen y generaba GIF de hasta **35 MB**. Con las animaciones de luz, ahora pesan entre 0,5 y 2 MB, gracias a tres cambios:
+- Unas **3.100 líneas** de Python en 13 módulos y **66 pruebas automáticas** superadas.
+- Una versión anterior aplicaba un resplandor a toda la imagen y generaba GIF de hasta **35 MB**. Tres cambios redujeron el tamaño:
   - Calcular el resplandor a un cuarto de resolución.
   - Cuantizar el color de cada carácter.
   - Desactivar el tramado en la paleta del GIF.
+
+  Con «luces vivas» a 130 columnas, un GIF ocupa en torno a 0,5 MB, porque solo cambia alrededor del 5 % de las celdas en cada fotograma.
 
 ## Conclusiones técnicas
 
